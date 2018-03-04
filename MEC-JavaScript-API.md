@@ -9,9 +9,16 @@ mec.init()
 // no callback
 ```
 
-### mec.eth not ready yet
+### mec.cli
+* Current mec version 0.0.6. Working only "get" functions
 ```JavaScript
 // let params = { chianId:int, dataFolder: string}
-// mec.eth(params)
-mec.eth({chainId: 1092015, dataFolder: `.chainData/${name_of_chain_u_trying_to_connect}`})
+// mec.cli(params)
+mec.cli({chainId: 1092015, dataFolder: `.chainData/${name_of_chain_u_trying_to_connect}`})
+```
+It is a JavaScript API to talk with MEC Blockchain Client over IPC
+E.g.
+```JavaScript
+mec.cli.accounts
+// ['0x1234567890123456789012345678901234567890']
 ```
