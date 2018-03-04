@@ -264,8 +264,132 @@ After successfull start `mec.mng.ipc[my]` or `mec.mng.CUSTOM_NODE[my]` are avail
 ### mec.utils.Storage
 Checks if you have "Name" chain directory at current project/working directory
 ```JavaScript
-mec.utils.Storage("chain_name").then(ok=>{ console.log(true) })
-```
+mec.utils.Storage("chain_name").then(ok=>{ 
+  console.log(ok) 
+  // true if "chain_name" blockchain directory exists
+})
+.catch(err=>{
+  console.log(err)
+  // false if "chain_name" blockchain directory not exists.
+})
+``` 
+* Inputs
+**string** - name of network to check if you have blockchain data at computer
+* Outputs
+**bool**
+
 ### mec.utils.fromHex
+Returns Ascii string without \u0000 symbols at the end of string if fixed size hex string was sended
+```JavaScript
+let bytes32Name = "0x426f6764616e0000000000000000000000000000000000000000000000000000"
+let name = mec.utils.fromHex(bytes32Name)
+// or async mec.utils.fromHex(bytes32Name, res => { console.log(res) })
+// Response: "Bogdan"
+// vs web3js
+web3.toAscii(bytes32Name)
+// Response: "Bogdan\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\"
+```
+*Input
+**string** in hex format
+* Outputs
+**string** in Ascii format
+
+
 ### mec.utils.nameToEnode
-### mec.utils.nodeToName
+Simple getter to receive node address from name or vice versa `mec.utils.nodeToName`
+```JavaScript
+mec.utils.nameToEnode("signup")
+// 'enode://b61f72cb88eed0ea9c2214492186a473774a8a9bb318194ac38d3900062a11a0b48d1a4e8d36e04432c2e287e485f2f30a38cc9d0230a81d8fde59724ea313fa@212.20.41.42:30303'
+```
+* Inputs
+**string** name of chain
+* Outputs
+**string** node url in MEC / Geth / Parity / Cpp-eth compatitable format
+
+## Tx section
+
+***
+
+### mec.tx.init_tx
+To use this tx API's you need to init them at first step, then trying to execute use.
+```JavaScript
+  let node = mec.mng.ipc["my"]
+  mec.tx.init_tx(node)
+```
+* Inputs
+**Object** which is equals to `mec.mng.ipc["my"]`, or `mec.mng.CUSTOM_NODE["my"]`
+* Outputs
+
+### mec.tx.use
+```JavaScript
+// simple smart contract that returns name
+let node = mec.node("signup")
+let app = mec.app("signup")
+
+mec.tx.init_tx(node)
+
+mec.tx.use(app,"name", '', 0, 1)
+// or async
+mec.tx.use(app,"name", '',0,1)
+  .then(name=>{ console.log(name) })
+
+// return 0x7369676e75700000000000000000000000000000000000000000000000000000 === signup
+```
+* Inputs
+**Object** ABI interface of smart contract with which the interaction will take place
+**String** method name of this smart contract
+**Object or String** inputs to smart contract method
+**bool** true if need to convert response from Ethereum numbers format to Human
+**bool** true if need to convert response from Hex to Ascii format
+* Outputs
+ Depends on method and smart contract you calling
+
+#### This could be comfortable to work with several apps from MEC network
+```JavaScript
+  // node variables
+  let tx_f = mec.tx.init_tx(mec.node('firstAppNode'));
+  let tx_s = mec.tx.init_tx(mec.node('secondAppNode'));
+  let tx_t = mec.tx.init_tx(mec.node('thirdAppNode'));
+
+  // app interface variables
+  let fa = mec.app('firstApp');
+  let sa = mec.app('secondApp');
+  let ta = mec.app('thirdApp');
+
+  tx_f.use(fa,"name",'',0,1).then(name => { console.log(`I am ${name}`) });
+
+  tx_s.use(sa,"balance",'',1,0)
+    .then(sa_balance => { 
+      let result = sa_balance + tx_t.use(ta,"balance",'',1,0)
+      console.log(`and I have ${result} tokens at 2 smart-contracts`);
+    }
+//result
+// I am Bob
+// and I have 3 tokens at 2 smart-contracts
+```
+In this example shown how it's easy to interact with 3 absolutely separate sub-network blockchains.
+
+## Accounts section
+
+***
+
+### mec.accounts.accounts
+```JavaScript
+```
+* Inputs
+* Outputs
+### mec.accounts.createAccount
+```JavaScript
+```
+* Inputs
+* Outputs
+### mec.accounts.importAccount
+```JavaScript
+```
+* Inputs
+* Outputs
+### mec.accounts.unlockAcc
+```JavaScript
+```
+* Inputs
+* Outputs
