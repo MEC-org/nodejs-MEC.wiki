@@ -341,10 +341,16 @@ mec.tx.use(app,"name", '',0,1)
 ```
 * Inputs
 **Object** ABI interface of smart contract with which the interaction will take place
+
 **String** method name of this smart contract
+
 **Object or String** inputs to smart contract method
+
 **bool** true if need to convert response from Ethereum numbers format to Human
+
 **bool** true if need to convert response from Hex to Ascii format
+
+
 * Outputs
  Depends on method and smart contract you calling
 
