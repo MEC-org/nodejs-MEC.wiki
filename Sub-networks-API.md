@@ -50,7 +50,7 @@ sign.app.login()
 
 ### How to read `howTo`
 We executed `sign.howTo("login")`
-```JSON
+```
 {
   "constant": true,      // true means that this method doesn't change blockchain state, else change state
   "inputs": [],          // array is empty, so this method doesn't need inputs
