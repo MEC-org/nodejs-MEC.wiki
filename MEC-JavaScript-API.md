@@ -314,45 +314,38 @@ mec.utils.nameToEnode("signup")
 
 ***
 
-### mec.tx.init_tx
-To use this tx API's you need to init them at first step, then trying to execute use.
+### mec.tx
+To use this tx API's you need to init them at first step, then trying to execute `use`.
 ```JavaScript
-  let node = mec.mng.ipc["my"]
-  mec.tx.init_tx(node)
+  let app = mec.app("chainname")
+  let tx = new mec.tx(app)
 ```
 * Inputs
-**Object** which is equals to `mec.mng.ipc["my"]`, or `mec.mng.CUSTOM_NODE["my"]`
+**Object** app class which generated with `mec.app("chainname")`
 * Outputs
 
 ### mec.tx.use
 ```JavaScript
 // simple smart contract that returns name
-let node = mec.node("signup")
+
 let app = mec.app("signup")
+let tx = mec.tx(app)
 
-mec.tx.init_tx(node)
-
-mec.tx.use(app,"name", '', 0, 1)
+let name = tx.use("name", '')
 // or async
-mec.tx.use(app,"name", '',0,1)
-  .then(name=>{ console.log(name) })
+tx.use("name",'').then(name=>{ console.log(name) })
 
-// return 0x7369676e75700000000000000000000000000000000000000000000000000000 === signup
+// return 'signup'
 ```
 * Inputs
 
-   **Object** ABI interface of smart contract with which the interaction will take place
-
-   **String** method name of this smart contract
+   **String** method name of this app
 
    **Object or String** inputs to smart contract method
 
-   **bool** true if need to convert response from Ethereum numbers format to Human
-
-   **bool** true if need to convert response from Hex to Ascii format
 * Syntax
 ```JavaScript
-mec.tx.use(object, string, object, bool, bool)
+mec.tx.use(string, object)
 ```
 
 
@@ -362,20 +355,15 @@ mec.tx.use(object, string, object, bool, bool)
 #### This could be comfortable to work with several apps from MEC network
 ```JavaScript
   // node variables
-  let tx_f = mec.tx.init_tx(mec.node('firstAppNode'));
-  let tx_s = mec.tx.init_tx(mec.node('secondAppNode'));
-  let tx_t = mec.tx.init_tx(mec.node('thirdAppNode'));
+  let tx_f = new mec.tx(mec.app('firstApp'));
+  let tx_s = new mec.tx(mec.app('secondApp'));
+  let tx_t = new mec.tx(mec.app('thirdApp'));
 
-  // app interface variables
-  let fa = mec.app('firstApp');
-  let sa = mec.app('secondApp');
-  let ta = mec.app('thirdApp');
+  tx_f.use("name",'').then(name => { console.log(`I am ${name}`) });
 
-  tx_f.use(fa,"name",'',0,1).then(name => { console.log(`I am ${name}`) });
-
-  tx_s.use(sa,"balance",'',1,0)
+  tx_s.use("balance",'')
     .then(sa_balance => { 
-      let result = sa_balance + tx_t.use(ta,"balance",'',1,0)
+      let result = sa_balance + tx_t.use("balance",'')
       console.log(`and I have ${result} tokens at 2 smart-contracts`);
     }
 //result
