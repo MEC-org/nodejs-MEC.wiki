@@ -1,8 +1,8 @@
 This wiki discribes how to work with MEC discovery smart-contract, later there will be management and other smart-contracts.
-
-Getter
-***
 ### `mec.mng.CP.Getter`
+
+***
+
 First, you have to prepeare it, it can be done by
 ```JavaScript
 mec.layers.init(password)
