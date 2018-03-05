@@ -24,7 +24,7 @@ mec.layers.getInterface().then(res => { console.log(res) })
 ```
 * Inputs
 * Outputs
-```JSON
+```
 [ { name: 'main',
     enode: 'enode://b61f72cb88eed0ea9c2214492186a473774a8a9bb318194ac38d3900062a11a0b48d1a4e8d36e04432c2e287e485f2f30a38cc9d0230a81d8fde59724ea313fa@212.20.41.42:30303',
     address: '0x0000000000000000000000000000000000000000',
@@ -32,7 +32,8 @@ mec.layers.getInterface().then(res => { console.log(res) })
   { name: 'signup',
     enode: 'enode://b61f72cb88eed0ea9c2214492186a473774a8a9bb318194ac38d3900062a11a0b48d1a4e8d36e04432c2e287e485f2f30a38cc9d0230a81d8fde59724ea313fa@212.20.41.42:30303',
     address: '0xeac784b35b697740a3dc17ec59247749cc298c37',
-    abi: [ [Object], [Object], [Object] ] } ]
+    abi: [ [Object], [Object], [Object] ] } 
+]
 ```
 
 ### mec.layers.start("bestnetwork")
@@ -68,7 +69,7 @@ mec.layers.search("signup").then(newNet => { console.log(newNet) }
 * Inputs
 **string** - name of network
 * Outputs
-```JSON
+```
 { name: 'signup',
   enode: 'enode://b61f72cb88eed0ea9c2214492186a473774a8a9bb318194ac38d3900062a11a0b48d1a4e8d36e04432c2e287e485f2f30a38cc9d0230a81d8fde59724ea313fa@212.20.41.42:30303',
   address: '0xeac784b35b697740a3dc17ec59247749cc298c37',
@@ -96,10 +97,11 @@ mec.mng.AVAILABLE_NETWORKS()
 * Inputs
 * Outputs
 ```JSON
-[ { name: 'signup',
-    enode: 'enode://b61f72cb88eed0ea9c2214492186a473774a8a9bb318194ac38d3900062a11a0b48d1a4e8d36e04432c2e287e485f2f30a38cc9d0230a81d8fde59724ea313fa@212.20.41.42:30303',
-    address: '0xeac784b35b697740a3dc17ec59247749cc298c37',
-    abi: [ [Object], [Object], [Object] ] } ]
+[ { "name": "signup",
+    "enode": "enode://b61f72cb88eed0ea9c2214492186a473774a8a9bb318194ac38d3900062a11a0b48d1a4e8d36e04432c2e287e485f2f30a38cc9d0230a81d8fde59724ea313fa@212.20.41.42:30303",
+    "address": "0xeac784b35b697740a3dc17ec59247749cc298c37",
+    "abi": [ [], [], [] ] } 
+]
 ```
 ### mec.mng.CP
 An object that created as an abbreviation Creation Proccess. 
