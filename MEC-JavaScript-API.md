@@ -1,6 +1,6 @@
 JavaScript API allow to build DAPPs, integrated with MEC. Its easy to use and powerfull in the business.
 
-## Layers section: `mec.layers`:
+## Layers section: `mec.layers.`:
 
 ***
 
@@ -84,7 +84,7 @@ mec.layers.setIpcProvider("~/path/to/.ipc")
 **String** - url to IPC of MEC/Geth/Parity/CPP-eth client
 * Outputs
 
-## Manage section: `mec.mng
+## Manage section: `mec.mng`
 
 ***
 
@@ -242,7 +242,8 @@ mec.newLayer("name").then(res=>{ console.log(res) }
 ```
 * Inputs
 * Outputs
-> INFO [03-04|23:48:43] Allocated cache and file handles database="/home/bogdan/Desktop/MEC_APP/.chainData/my/mec/chaindata" cache=16 handles=16
+```
+INFO [03-04|23:48:43] Allocated cache and file handles database="/home/bogdan/Desktop/MEC_APP/.chainData/my/mec/chaindata" cache=16 handles=16
 INFO [03-04|23:48:43] Successfully wrote genesis state         database=chaindata                                                        hash=5ce27c…c8984e
 INFO [03-04|23:48:43] Allocated cache and file handles         database="/home/bogdan/Desktop/MEC_APP/.chainData/my/mec/lightchaindata" cache=16 handles=16
 INFO [03-04|23:48:43] Successfully wrote genesis state         database=lightchaindata                                                        hash=5ce27c…c8984e
@@ -255,11 +256,12 @@ INFO:Successfully imported accounts to my
   server: 'http://localhost:8545' }
 [ '0x4b7f5117ba1e1c6549c5b3d09fdb02b3db903885' ] // available address for your new network, it was imported
 true // status of network ready - true
-***
+```
+
 After successfull start `mec.mng.ipc[my]` or `mec.mng.CUSTOM_NODE[my]` are available too.
 * Later `mec.app("my")` and `mec.node("my")` will be available.
 
-## Utils section
+## Utils section `mec.utils`
 
 ***
 
@@ -308,7 +310,7 @@ mec.utils.nameToEnode("signup")
 * Outputs
 **string** node url in MEC / Geth / Parity / Cpp-eth compatitable format
 
-## Tx section
+## Tx section `mec.tx.`
 
 ***
 
@@ -371,7 +373,7 @@ mec.tx.use(app,"name", '',0,1)
 ```
 In this example shown how it's easy to interact with 3 absolutely separate sub-network blockchains.
 
-## Accounts section
+## Accounts section `mec.accounts`
 
 ***
 
