@@ -340,15 +340,20 @@ mec.tx.use(app,"name", '',0,1)
 // return 0x7369676e75700000000000000000000000000000000000000000000000000000 === signup
 ```
 * Inputs
-**Object** ABI interface of smart contract with which the interaction will take place
 
-**String** method name of this smart contract
+   **Object** ABI interface of smart contract with which the interaction will take place
 
-**Object or String** inputs to smart contract method
+   **String** method name of this smart contract
 
-**bool** true if need to convert response from Ethereum numbers format to Human
+   **Object or String** inputs to smart contract method
 
-**bool** true if need to convert response from Hex to Ascii format
+   **bool** true if need to convert response from Ethereum numbers format to Human
+
+   **bool** true if need to convert response from Hex to Ascii format
+* Syntax
+```JavaScript
+mec.tx.use(object, string, object, bool, bool)
+```
 
 
 * Outputs
@@ -384,22 +389,71 @@ In this example shown how it's easy to interact with 3 absolutely separate sub-n
 ***
 
 ### mec.accounts.accounts
+Its an object, returns all available accounts or account by index
 ```JavaScript
+mec.accounts.accounts
+// or by number
+mec.accounts.accounts[0]
 ```
 * Inputs
 * Outputs
+
+   **Object** if getting without number
+   
+   **String** if getting with specifying number
+
+
 ### mec.accounts.createAccount
 ```JavaScript
+let node = mec.node("chainname")
+mec.accounts.createAccount(node)
+// by default setting password to 1234. It is bad, so in production will be creation of password
+// or async
+let my_acc;
+mec.accounts.createAccount(node).then(address => { my_acc = address })
 ```
 * Inputs
+
+   **Object** which cointains IPC interface of chain client of network in which you want to perform the action
+
 * Outputs
+
+   **String** equals to newly created account
+
 ### mec.accounts.importAccount
+Simply imports accounts from one chain to another chain
 ```JavaScript
+mec.accounts.importAccount("chainname")
+// success state: 
+// INFO:Successfully imported accounts to chainname
 ```
+
 * Inputs
+
+  **String** name of chain **to which** you would like to import account
+
 * Outputs
+
+
 ### mec.accounts.unlockAcc
+Simply unlock account. This also happens when you execute `mec.layers.start("name")`.
 ```JavaScript
+let node = mec.node("chainname")
+let acc = mec.accounts.accounts[0]
+let pass = "strongpass"
+
+mec.accounts.unlockAcc(node, acc, pass)
+// or async
+mec.accounts.unlockAcc(node, acc, pass).then(res => { if(res) doNextAction() })
+// returns true if successfully unlocked
 ```
 * Inputs
+
+  **Object** which cointains IPC interface of chain client of network in which you want to perform the action
+
+  **String** eqauls to address you'd like to unlock
+
+  **String** eqauls to password for accounts you're trying to unlock
+
 * Outputs
+  **bool** true or error
