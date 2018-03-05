@@ -66,9 +66,11 @@ We executed `sign.howTo("login")`
 ```
 Or you can use `tx.` methods if you don't want to work with output data deeply
 ```JavaScript
-let node = mec.node("signup")
-let tx = new mec.tx(node)
-let intrf = sign.app.abi;
 
-tx.use(intrf, 'login')
+let tx = new mec.tx(sign)
+
+tx.use('login', '')
+// [Bogdan, true, 0xca35b7d915458ef540ade6068dfe2f44e8fa733c]
+// in later versions response will be an object e.g.
+// {"name": "Bogdan", "loginStatus": true, "logedAs": "0xca35b7d915458ef540ade6068dfe2f44e8fa733c"}
 ```
